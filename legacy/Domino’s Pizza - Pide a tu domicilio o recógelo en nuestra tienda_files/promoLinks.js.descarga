@@ -1,0 +1,7 @@
+define("markettemplates/promoLinks", ["handlebars.runtime"], function(Handlebars) {
+      return ({ name: "promoLinks", template: Handlebars.template({"compiler":[8,">= 4.3.0"],"main":function(container,depth0,helpers,partials,data) {
+    return " <div class=\"footer__promo-wrapper\"> <div class=\"footer__promo\"> <img alt=\"Superintendencia de Industria y Comercio\" src=\""
+    + container.escapeExpression(container.lambda((depth0 != null ? depth0.market_assets_ctx : depth0), depth0))
+    + "/images/img/footer-links/footerSuperintendencia.jpg\"> </div>  </div> ";
+},"useData":true}) })
+    });

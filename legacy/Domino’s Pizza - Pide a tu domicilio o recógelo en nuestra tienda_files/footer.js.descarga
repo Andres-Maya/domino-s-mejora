@@ -1,0 +1,171 @@
+define("markettemplates/footer", ["marketconfig/dpz.lang.navigation", "handlebars.runtime"], function(navigationStrings, Handlebars) {
+      return { name: "footer", template: Handlebars.template({"1":function(container,depth0,helpers,partials,data) {
+    return " footer--sectioned";
+},"3":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable;
+
+  return " <div class=\"footer__group footer__links--sectioned js-footerLinks\"> "
+    + ((stack1 = helpers.each.call(depth0 != null ? depth0 : (container.nullContext || {}),(depth0 != null ? depth0.footerLinks : depth0),{"name":"each","hash":{},"fn":container.program(4, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + " </div> ";
+},"4":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable, alias2=container.lambda, alias3=container.escapeExpression, alias4=depth0 != null ? depth0 : (container.nullContext || {});
+
+  return " <div class=\"footer__link-section_wrapper\"> <h2 id=\"footer-heading-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" class=\"footer__link-section-title \"> "
+    + ((stack1 = helpers["if"].call(alias4,((stack1 = (data && data.root)) && stack1.isMobile),{"name":"if","hash":{},"fn":container.program(5, data, 0),"inverse":container.program(7, data, 0),"data":data})) != null ? stack1 : "")
+    + " </h2> <section data-quid=\"footer__link-section-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\""
+    + ((stack1 = helpers["if"].call(alias4,((stack1 = (data && data.root)) && stack1.isMobile),{"name":"if","hash":{},"fn":container.program(9, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + " id=\"footer-links-panel-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" class=\"footer__link-section\"> <ul aria-labelledby=\"footer-heading-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" class=\"footer__link-section_section\"> "
+    + ((stack1 = helpers.each.call(alias4,(depth0 != null ? depth0.links : depth0),{"name":"each","hash":{},"fn":container.program(11, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + " </ul> </section> </div> ";
+},"5":function(container,depth0,helpers,partials,data) {
+    var alias1=container.propertyIsEnumerable, alias2=container.lambda, alias3=container.escapeExpression;
+
+  return " <button data-quid=\"footer__link_button-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" id=\"footer-links-button-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" aria-controls=\"footer-links-panel-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" aria-expanded=\"false\" class=\"footer__link-section-title-button js-footerLinkButton\"> <span class=\"footer__link-section-title-button-content\">"
+    + alias3(alias2((depth0 != null ? depth0.title : depth0), depth0))
+    + " <svg class=\"footer__link-section-title-button-icon\" width=\"8px\" aria-hidden=\"true\" viewBox=\"0 0 70 100\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"70,50 0,0 0,100\"></polygon></svg> </span> </button> ";
+},"7":function(container,depth0,helpers,partials,data) {
+    return " "
+    + container.escapeExpression(container.lambda((depth0 != null ? depth0.title : depth0), depth0))
+    + " ";
+},"9":function(container,depth0,helpers,partials,data) {
+    return " aria-labelledby=\"footer-links-button-"
+    + container.escapeExpression(container.lambda((data && data.index), depth0))
+    + "\"";
+},"11":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable;
+
+  return " "
+    + ((stack1 = helpers["if"].call(depth0 != null ? depth0 : (container.nullContext || {}),(depth0 != null ? depth0.isComponent : depth0),{"name":"if","hash":{},"fn":container.program(12, data, 0),"inverse":container.program(14, data, 0),"data":data})) != null ? stack1 : "")
+    + " ";
+},"12":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable, alias2=container.lambda, alias3=container.escapeExpression;
+
+  return " <li class=\"footer__link-item "
+    + alias3(alias2((depth0 != null ? depth0.listClass : depth0), depth0))
+    + "\" data-link-text=\""
+    + ((stack1 = alias2((depth0 != null ? depth0.text : depth0), depth0)) != null ? stack1 : "")
+    + "\" data-link-href=\""
+    + alias3(helpers.makeLink.call(depth0 != null ? depth0 : (container.nullContext || {}),(depth0 != null ? depth0.url : depth0),{"name":"makeLink","hash":{},"data":data}))
+    + "\"></li> ";
+},"14":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable, alias2=container.lambda, alias3=container.escapeExpression, alias4=depth0 != null ? depth0 : (container.nullContext || {});
+
+  return " <li class=\"footer__link-item "
+    + alias3(alias2((depth0 != null ? depth0.listClass : depth0), depth0))
+    + "\"> <a class=\""
+    + alias3(alias2((depth0 != null ? depth0.anchorClass : depth0), depth0))
+    + " c-site-footer-link-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" data-quid=\"footer__link-item--"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" href=\""
+    + alias3(helpers.makeLink.call(alias4,(depth0 != null ? depth0.url : depth0),{"name":"makeLink","hash":{},"data":data}))
+    + "\" "
+    + ((stack1 = helpers.ifUseLinkTarget.call(alias4,{"name":"ifUseLinkTarget","hash":{"target":(depth0 != null ? depth0.target : depth0),"url":(depth0 != null ? depth0.url : depth0)},"fn":container.program(15, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + " "
+    + alias3(alias2((depth0 != null ? depth0.attributes : depth0), depth0))
+    + " "
+    + ((stack1 = helpers["if"].call(alias4,(depth0 != null ? depth0.lang : depth0),{"name":"if","hash":{},"fn":container.program(17, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + " data-quid="
+    + alias3(alias2((depth0 != null ? depth0.dataValue : depth0), depth0))
+    + ">"
+    + ((stack1 = alias2((depth0 != null ? depth0.text : depth0), depth0)) != null ? stack1 : "")
+    + "</a> </li> ";
+},"15":function(container,depth0,helpers,partials,data) {
+    var alias1=container.propertyIsEnumerable;
+
+  return "target=\""
+    + container.escapeExpression(helpers.chooseLinkTarget.call(depth0 != null ? depth0 : (container.nullContext || {}),{"name":"chooseLinkTarget","hash":{"target":(depth0 != null ? depth0.target : depth0),"url":(depth0 != null ? depth0.url : depth0)},"data":data}))
+    + "\" rel=\"noopener noreferrer\"";
+},"17":function(container,depth0,helpers,partials,data) {
+    return "lang="
+    + container.escapeExpression(container.lambda((depth0 != null ? depth0.lang : depth0), depth0));
+},"19":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable;
+
+  return " <ul class=\"footer__group footer__links js-footerLinks\"> "
+    + ((stack1 = helpers.each.call(depth0 != null ? depth0 : (container.nullContext || {}),(depth0 != null ? depth0.footerLinks : depth0),{"name":"each","hash":{},"fn":container.program(20, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + " </ul> ";
+},"20":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable;
+
+  return " "
+    + ((stack1 = helpers["if"].call(depth0 != null ? depth0 : (container.nullContext || {}),(depth0 != null ? depth0.isComponent : depth0),{"name":"if","hash":{},"fn":container.program(12, data, 0),"inverse":container.program(21, data, 0),"data":data})) != null ? stack1 : "")
+    + " ";
+},"21":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable, alias2=container.lambda, alias3=container.escapeExpression, alias4=depth0 != null ? depth0 : (container.nullContext || {});
+
+  return " <li class=\"footer__link-item "
+    + alias3(alias2((depth0 != null ? depth0.listClass : depth0), depth0))
+    + "\"> <a class=\""
+    + alias3(alias2((depth0 != null ? depth0.anchorClass : depth0), depth0))
+    + " c-site-footer-link-"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" data-quid=\"footer__link-item--"
+    + alias3(alias2((data && data.index), depth0))
+    + "\" href=\""
+    + alias3(helpers.makeLink.call(alias4,(depth0 != null ? depth0.url : depth0),{"name":"makeLink","hash":{},"data":data}))
+    + "\" "
+    + ((stack1 = helpers.ifUseLinkTarget.call(alias4,{"name":"ifUseLinkTarget","hash":{"target":(depth0 != null ? depth0.target : depth0),"url":(depth0 != null ? depth0.url : depth0)},"fn":container.program(15, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + " "
+    + alias3(alias2((depth0 != null ? depth0.attributes : depth0), depth0))
+    + " data-quid="
+    + alias3(alias2((depth0 != null ? depth0.dataValue : depth0), depth0))
+    + ">"
+    + ((stack1 = alias2((depth0 != null ? depth0.text : depth0), depth0)) != null ? stack1 : "")
+    + "</a> </li> ";
+},"23":function(container,depth0,helpers,partials,data) {
+    var stack1;
+
+  return " "
+    + ((stack1 = container.lambda((depth0 != null ? depth0.appButtons : depth0), depth0)) != null ? stack1 : "")
+    + " ";
+},"25":function(container,depth0,helpers,partials,data) {
+    var alias1=container.propertyIsEnumerable, alias2=container.escapeExpression;
+
+  return " <div class=\"body--homepage\"> <div class=\"homepage-wrapper is-anon footer-order-online is-hidden@desktop\"> <a data-quid=\"footer-order-now-btn\" href=\""
+    + alias2(container.lambda((depth0 != null ? depth0.ctx : depth0), depth0))
+    + "/pages/order/\" class=\"btn btn--block action-ctas__icon\">"
+    + alias2(helpers.t.call(
+      depth0 != null ? depth0 : (container.nullContext || {}),
+      "navigation.order_online",
+      {"name":"t","hash":{},"data":data},
+      navigationStrings
+  ))
+    + "</a> </div> </div> ";
+},"compiler":[8,">= 4.3.0"],"main":function(container,depth0,helpers,partials,data) {
+    var stack1, alias1=container.propertyIsEnumerable, alias2=depth0 != null ? depth0 : (container.nullContext || {}), alias3=container.lambda;
+
+  return " <footer role=\"contentinfo\" class=\"footer"
+    + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.isSectioned : depth0),{"name":"if","hash":{},"fn":container.program(1, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + "\"> "
+    + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.isSectioned : depth0),{"name":"if","hash":{},"fn":container.program(3, data, 0),"inverse":container.program(19, data, 0),"data":data})) != null ? stack1 : "")
+    + " <div class=\"footer__group footer__group--promos\"> "
+    + ((stack1 = alias3((depth0 != null ? depth0.socialLinks : depth0), depth0)) != null ? stack1 : "")
+    + " "
+    + ((stack1 = helpers.unless.call(alias2,(depth0 != null ? depth0.hideFooterAppButtons : depth0),{"name":"unless","hash":{},"fn":container.program(23, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + " "
+    + ((stack1 = alias3((depth0 != null ? depth0.promoLinks : depth0), depth0)) != null ? stack1 : "")
+    + " </div> <div class=\"js-homepageFooterBanner footer__banner\"></div> <div class=\"js-homepageFooterAccordion footer__accordion\" data-quid=\"footer__accordion\"></div> <div class=\"js-homepageFooterLegal footer__legal\" data-quid=\"footer__legal\"> "
+    + ((stack1 = alias3((depth0 != null ? depth0.footerLegal : depth0), depth0)) != null ? stack1 : "")
+    + " </div> <div class=\"seo-content\"> "
+    + ((stack1 = alias3((depth0 != null ? depth0.footerSEO : depth0), depth0)) != null ? stack1 : "")
+    + " </div> </footer>  "
+    + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.showOrderOnline : depth0),{"name":"if","hash":{},"fn":container.program(25, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+    + "  ";
+},"useData":true}) };
+    });

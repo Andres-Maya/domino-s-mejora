@@ -1,0 +1,5 @@
+define("markettemplates/footerLegal", ["handlebars.runtime"], function(Handlebars) {
+      return ({ name: "footerLegal", template: Handlebars.template({"compiler":[8,">= 4.3.0"],"main":function(container,depth0,helpers,partials,data) {
+    return "<p class=\"c-footer-legaltext\"> <p class=\"bold uppercase\"> Contacto: </p> <p> Gastronomía italiana en Colombia S.A.S<br> NIT 900.934.851-4<br> Calle 84 #11-50 Piso 2<br> Bogotá, Colombia<br> Contacto: <a href=\"https://www.servicioalclientedp.com.co/site\">https://www.servicioalclientedp.com.co/site</a> </p> </p>";
+},"useData":true}) })
+    });

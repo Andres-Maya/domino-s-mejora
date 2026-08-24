@@ -1,0 +1,1 @@
+define("marketmodules/addCombotizala",["simplr"],function(n){jsDPZ.topic("end.callback#js-pageFull").subscribe(function(o){$(".js-combotizala").on("click",function(e){e.preventDefault(),n.controller.mRouteAndExecute(site.func.buildURL({url:"#!/order/coupons/new",parameters:{code:o,qty:1,couponAddedAt:"Other",couponAddedMethod:"Manual"}}))})})});

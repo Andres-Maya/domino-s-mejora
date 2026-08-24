@@ -1,0 +1,43 @@
+define([], function anonymous(
+) {
+var pluralFuncs = {
+  es: function(n, ord) {
+    if (ord) return 'other';
+    return (n == 1) ? 'one' : 'other';
+  }
+};
+var fmt = {};
+var number = function(value, offset) {
+  if (isNaN(value)) throw new Error("'" + value + "' isn't a number.");
+  return value - (offset || 0);
+};
+var plural = function(value, offset, lcfunc, data, isOrdinal) {
+  if ({}.hasOwnProperty.call(data, value)) return data[value]();
+  if (offset) value -= offset;
+  var key = lcfunc(value, isOrdinal);
+  if (key in data) return data[key]();
+  return data.other();
+};
+var select = function(value, data) {
+  if ({}.hasOwnProperty.call(data, value)) return data[value]();
+  return data.other()
+};
+
+return {
+  "coupons.coupon_removed": function(d) { return "Cupón eliminado"; },
+  "coupons.days": function(d) { return "dias"; },
+  "coupons.flashdeal": function(d) { return "Flash"; },
+  "coupons.for_me": function(d) { return "Para Ti"; },
+  "coupons.pageHeader": function(d) { return "Promos Domino's pizza"; },
+  "coupons.pageSubHeader": function(d) { return "Elige entre promos, códigos y ofertas de pizzas."; },
+  "coupons.remain": function(d) { return "Quedan"; },
+  "coupons.valid_at_time": function(d) { return "* Válido después de " + d.effectiveAt; },
+  "coupons.valid_at_until_time": function(d) { return "* Válido de " + d.effectiveAt + " a " + d.expiresAt; },
+  "coupons.valid_from_date": function(d) { return "* Válido desde " + d.effectiveOn; },
+  "coupons.valid_from_to_date": function(d) { return "* Válido desde " + d.effectiveOn + " hasta " + d.expiresOn; },
+  "coupons.valid_on_days": function(d) { return "* Válido solo en " + d.days; },
+  "coupons.valid_until_date": function(d) { return "* Válido hasta " + d.expiresOn; },
+  "coupons.valid_until_time": function(d) { return "* Válido antes de " + d.expiresAt; }
+}
+}
+);

@@ -1,0 +1,89 @@
+define("markettemplates/header", [
+    "marketconfig/dpz.lang.navigation",
+    "marketconfig/dpz.lang.general",
+    "handlebars.runtime",
+    "dpz.template",
+    "dpz.layout",
+    "markettemplates/kioskBanner",
+    "markettemplates/callCenterBanner"
+], function(navigationStrings, generalStrings, Handlebars, dpzTemplate, dpzLayout) {
+    for (var _len = arguments.length, partials = new Array(_len > 5 ? _len - 5 : 0), _key = 5; _key < _len; _key++) {
+      partials[_key - 5] = arguments[_key];
+    }
+    dpzTemplate.set(partials.map(function (partial) {
+      var name = partial.name;
+      var template = partial.template;
+      return {
+        name: name,
+        template: dpzLayout.create(template)
+      };
+    }));
+    return { name: "header", template: Handlebars.template({"1":function(container,depth0,helpers,partials,data) {
+  return container.escapeExpression(helpers.prt.call(depth0 != null ? depth0 : (container.nullContext || {}),"kioskBanner",{"name":"prt","hash":{},"data":data}));
+},"3":function(container,depth0,helpers,partials,data) {
+  return "ecom69775--nav__inner";
+},"5":function(container,depth0,helpers,partials,data) {
+  return " <div class=\"nav__group is-hidden@desktop\"> <button class=\"nav__hamburger site-nav__toggle site-nav__toggle--nav js-toggleNavigation\" aria-label=\""
+  + container.escapeExpression(helpers.t.call(
+      depth0 != null ? depth0 : (container.nullContext || {}),
+      "navigation.side_menu_open",
+      {"name":"t","hash":{},"data":data},
+      navigationStrings
+  ))
+  + "\" aria-expanded=\"false\" data-dpz-track-evt-name=\"hamburger\"></button> </div> ";
+},"7":function(container,depth0,helpers,partials,data) {
+  return " <div class=\"direction-phone is-hidden@handheld\"> "
+  + container.escapeExpression(helpers.prt.call(depth0 != null ? depth0 : (container.nullContext || {}),"callCenterBanner",{"name":"prt","hash":{},"data":data}))
+  + " </div> ";
+},"9":function(container,depth0,helpers,partials,data) {
+  return "nav__group--profile-with-ecoupons";
+},"11":function(container,depth0,helpers,partials,data) {
+  return "is-hidden is-visible--flex@desktop";
+},"13":function(container,depth0,helpers,partials,data) {
+  var stack1, alias1=container.propertyIsEnumerable, alias2=depth0 != null ? depth0 : (container.nullContext || {}), alias3=container.escapeExpression;
+
+return " <div class=\"nav__group nav__group--cart "
+  + ((stack1 = helpers.unless.call(alias2,(depth0 != null ? depth0.showCartText : depth0),{"name":"unless","hash":{},"fn":container.program(14, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + "\"> <div class=\"js-CouponIconContainer coupon-icon is-hidden@desktop\" /> <a href=\""
+  + alias3(container.lambda((depth0 != null ? depth0.ctx : depth0), depth0))
+  + "/pages/order/#!/checkout/\" class=\"site-nav__toggle site-nav__toggle--cart js-cart-icon"
+  + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.isInEasyOrderFlow : depth0),{"name":"if","hash":{},"fn":container.program(16, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + "\" data-dpz-track-evt-category=\"Text\" data-order-qty=\"\" data-quid=\"header-mobile-checkout"
+  + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.isInEasyOrderFlow : depth0),{"name":"if","hash":{},"fn":container.program(18, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + "\" > <svg class=\"cart-icon-svg\" xmlns=\"http://www.w3.org/2000/svg\" width=\"34\" height=\"34\" viewBox=\"0 0 34 34\" fill=\"none\"> <path d=\"M10.0063 33.5513C9.14903 33.5513 8.41708 33.2461 7.81042 32.6358C7.20403 32.0253 6.90083 31.2914 6.90083 30.4342C6.90083 29.5772 7.20611 28.8454 7.81667 28.2388C8.42694 27.6324 9.16069 27.3292 10.0179 27.3292C10.8751 27.3292 11.6069 27.6343 12.2133 28.2446C12.8197 28.8551 13.1229 29.589 13.1229 30.4463C13.1229 31.3035 12.8178 32.0353 12.2075 32.6417C11.5969 33.2481 10.8632 33.5513 10.0063 33.5513ZM26.6729 33.5513C25.8157 33.5513 25.0838 33.2461 24.4771 32.6358C23.8707 32.0253 23.5675 31.2914 23.5675 30.4342C23.5675 29.5772 23.8728 28.8454 24.4833 28.2388C25.0936 27.6324 25.8274 27.3292 26.6846 27.3292C27.5418 27.3292 28.2736 27.6343 28.88 28.2446C29.4864 28.8551 29.7896 29.589 29.7896 30.4463C29.7896 31.3035 29.4844 32.0353 28.8742 32.6417C28.2636 33.2481 27.5299 33.5513 26.6729 33.5513ZM8.30458 6.32917L12.5042 15.0617H24.3596L29.1404 6.32917H8.30458ZM6.81042 3.30542H31.0492C31.785 3.30542 32.3449 3.63583 32.7288 4.29667C33.1126 4.95722 33.1193 5.62347 32.7487 6.29542L27.2158 16.2788C26.8969 16.8313 26.4811 17.2721 25.9683 17.6013C25.4556 17.9304 24.8901 18.095 24.2721 18.095H11.7937L9.70333 21.9721H29.9125V24.9958H9.73417C8.48 24.9958 7.56403 24.5315 6.98625 23.6029C6.40847 22.6743 6.40722 21.6867 6.9825 20.64L9.48042 16.0675L3.32458 3.02375H0V0H5.255L6.81042 3.30542Z\" fill=\"white\" stroke=\"white\" stroke-width=\"1\"/> </svg> <span class=\"cart-icon__text "
+  + ((stack1 = helpers.unless.call(alias2,(depth0 != null ? depth0.showCartText : depth0),{"name":"unless","hash":{},"fn":container.program(20, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + "\">"
+  + alias3(helpers.tt.call(
+    alias2,
+    "general",
+    depth0 != null ? depth0.cartText : depth0,
+    {"name":"tt","hash":{},"data":data},
+    generalStrings
+))
+  + "</span> <span aria-hidden=\"true\" class=\"js-cartQuantityBadge cart-quantity-badge\"></span> </a> <span class=\"js-cartQuantityText is-visually-hidden\" aria-live=\"polite\" aria-atomic=\"true\"></span> <div class=\"js-miniCartContainer\" /> </div> ";
+},"14":function(container,depth0,helpers,partials,data) {
+  return "nav__group--cart-with-no-text";
+},"16":function(container,depth0,helpers,partials,data) {
+  return " site-nav__toggle--cart--easy-order";
+},"18":function(container,depth0,helpers,partials,data) {
+  return "-easy-order";
+},"20":function(container,depth0,helpers,partials,data) {
+  return "is-visually-hidden";
+},"compiler":[8,">= 4.3.0"],"main":function(container,depth0,helpers,partials,data) {
+  var stack1, alias1=container.propertyIsEnumerable, alias2=depth0 != null ? depth0 : (container.nullContext || {});
+
+return "<div class=\"js-cookieBanner site-nav__cookie-banner\"> <!-- --> </div> "
+  + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.kioskIsActive : depth0),{"name":"if","hash":{},"fn":container.program(1, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + " <nav class=\"nav nav--primary\" aria-label=\"primary\" data-quid=\"primary-nav\"> <div class=\"nav__inner "
+  + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.hasNationalStoreSelected : depth0),{"name":"if","hash":{},"fn":container.program(3, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + "\"> "
+  + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.showHamburger : depth0),{"name":"if","hash":{},"fn":container.program(5, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + " <ul data-quid=\"header-main-navigation-desktop\" class=\"nav__group js-siteMainNavigation\"></ul> "
+  + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.showCallCenterPhone : depth0),{"name":"if","hash":{},"fn":container.program(7, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + " <div class=\"js-headerProfileContainer js-headerProfileContainerNavigationBar nav__group nav__group--profile "
+  + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.showPersonalCouponsCountInMobileNavBar : depth0),{"name":"if","hash":{},"fn":container.program(9, data, 0),"inverse":container.program(11, data, 0),"data":data})) != null ? stack1 : "")
+  + "\"> </div> <div class=\"is-hidden@desktop is-hidden js-savedCartToastContainer\"> <!-- --> </div> "
+  + ((stack1 = helpers["if"].call(alias2,(depth0 != null ? depth0.showCart : depth0),{"name":"if","hash":{},"fn":container.program(13, data, 0),"inverse":container.noop,"data":data})) != null ? stack1 : "")
+  + " </div> <div id=\"js-subNavigationPage\" class=\"js-subNavigationPage nav__sub-banner-wrap\"> <!-- --> </div> </nav> <nav class=\"nav nav--drawer is-hidden@desktop js-mobileNav\" data-quid=\"mobile-nav\" aria-hidden=\"true\"> <div class=\"js-headerProfileContainer js-headerProfileContainerDrawer nav__group nav__group--profile is-hidden@desktop\"></div> <ul data-quid=\"header-main-navigation-mobile\" class=\"nav__group js-siteMainNavigation\"></ul> <div id=\"js-myProfilePageHandheld\" class=\"js-orderSettingsBar is-hidden@desktop\"> <!-- --> </div> <div class=\"js-orderProfileWalletHandheld\"></div> </nav> <div class=\"js-miniNavContainer mini-nav-container\"> <!-- --> </div> <div class=\"nav__untoggle-overlay site-nav__untoggle-overlay js-untoggleOverlay\"> <!-- --> </div> ";
+},"useData":true}) };
+});
